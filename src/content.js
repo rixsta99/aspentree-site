@@ -393,7 +393,7 @@ export const demosPage = {
 // Posters are our own frames, so nothing loads from YouTube until play.
 export const demos = [
   {
-    href: "demos/mft-builder.html",
+    href: "demos/mft-builder/",
     kind: "Product · Agentic AI",
     title: "MFT Builder",
     format: "Video walkthrough · 2:32 · narrated",
@@ -427,7 +427,7 @@ export const demos = [
     videos: [{ label: "Film", length: "4:50", id: "JlKGzMCW4PA", poster: "demos/posters/the-ai-productivity-paradox.jpg" }],
   },
   {
-    href: "demos/chooka-home.html",
+    href: "demos/chooka-home/",
     kind: "Lab · Edge AI and IoT",
     title: "Chooka Home",
     format: "Two videos · walkthrough and how it works · narrated",
