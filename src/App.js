@@ -7,17 +7,20 @@ import { asset } from "./components/ui";
 import { DIAGRAMS } from "./components/diagrams";
 import Home from "./pages/Home";
 import Panther from "./pages/Panther";
+import Demos from "./pages/Demos";
 import { Link, usePath } from "./router";
 
 const TITLES = {
   "/": "Aspen Tree | Integration Architecture",
   "/panther": "Panther API | Aspen Tree",
+  "/demos": "Demos and lab | Aspen Tree",
 };
 
 const App = () => {
   const year = new Date().getFullYear();
   const path = usePath();
   const isPanther = path === "/panther";
+  const isDemos = path === "/demos";
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [openDiagram, setOpenDiagram] = useState(null);
   const closeContact = useCallback(() => setIsContactOpen(false), []);
@@ -40,8 +43,8 @@ const App = () => {
   };
 
   // Home-page anchors work from any page.
-  const home = (hash) => (isPanther ? `/#${hash}` : `#${hash}`);
-  const Page = isPanther ? Panther : Home;
+  const home = (hash) => (isPanther || isDemos ? `/#${hash}` : `#${hash}`);
+  const Page = isPanther ? Panther : isDemos ? Demos : Home;
 
   return (
     <>
@@ -56,6 +59,9 @@ const App = () => {
             <a href={home("showcases")}>Showcases</a>
             <Link to="/panther" aria-current={isPanther ? "page" : undefined}>
               Panther API
+            </Link>
+            <Link to="/demos" aria-current={isDemos ? "page" : undefined}>
+              Demos
             </Link>
             <a href={home("approach")}>Approach</a>
             <a href="#contact" onClick={openContact}>

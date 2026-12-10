@@ -377,3 +377,101 @@ export const comparison = {
     ["Change speed", "Vendor roadmap and licence terms", "Owned in-house, adapted as the business changes"],
   ],
 };
+
+// ---- Demos and lab page (/demos) ----
+// Each demo is a self-contained page in public/demos. Client names, people and data are removed or replaced with examples.
+
+export const demosPage = {
+  eyebrow: "Demos and lab",
+  title: "See the work, not just the slides.",
+  lead:
+    "Walkthroughs and short films from Aspen Tree's AI and integration work, plus a home lab where we prove edge AI end to end. Client names, people and data are removed or replaced with examples.",
+};
+
+// Each demo: YouTube videos (id = the YouTube video id; a video with an empty id is not shown) and, for MFT Builder
+// and Chooka Home, a "More info" page in public/demos (overview only, the walkthroughs are the videos).
+// Posters are our own frames, so nothing loads from YouTube until play.
+export const demos = [
+  {
+    href: "demos/mft-builder.html",
+    kind: "Product · Agentic AI",
+    title: "MFT Builder",
+    format: "Video walkthrough · 2:32 · narrated",
+    description:
+      "An AI agent that turns one plain-language request into a managed file transfer built and checked in UAT, a production deploy script and an implementation plan. Claude where judgement helps, fixed rules where it must be exact, and a person runs every production change.",
+    note: "Built for a financial-services client on the Panther API platform.",
+    skills: ["Agentic AI on AWS Bedrock", "Tool use with guardrails", "Human approval before production", "Full audit trail"],
+    icon: "Bot",
+    videos: [{ label: "Walkthrough", length: "2:32", id: "QdTuaXboVtM", poster: "demos/posters/mft-builder.jpg" }],
+  },
+  {
+    kind: "Film · AI-era delivery",
+    title: "Same Tools, Different Hands",
+    format: "Animated film · about 6 minutes · narrated",
+    description:
+      "A carpentry story about building software now that everyone has AI power tools: what still decides whether a change holds up in production, and how a long-lived platform keeps renovating instead of rebuilding.",
+    note: "Made for an engineering leadership audience.",
+    skills: ["Engineering judgement with AI", "Volume testing before production", "Platform evolution", "Story-led communication"],
+    icon: "Clapperboard",
+    videos: [{ label: "Film", length: "6:02", id: "v09i1UkhpJ8", poster: "demos/posters/same-tools-different-hands.jpg" }],
+  },
+  {
+    kind: "Film · Thought leadership",
+    title: "The AI Productivity Paradox",
+    format: "Animated film · under 5 minutes · narrated, with sources",
+    description:
+      "Every team got faster, so why did the company slow down? A restaurant-kitchen story about rolling AI out across a large organisation, the bottlenecks it exposes, and the principles that make the gains last.",
+    note: "The company in the film is fictional. Figures on screen carry their research sources.",
+    skills: ["Systems thinking", "Theory of Constraints", "Evidence-based messaging", "AI adoption strategy"],
+    icon: "Film",
+    videos: [{ label: "Film", length: "4:50", id: "JlKGzMCW4PA", poster: "demos/posters/the-ai-productivity-paradox.jpg" }],
+  },
+  {
+    href: "demos/chooka-home.html",
+    kind: "Lab · Edge AI and IoT",
+    title: "Chooka Home",
+    format: "Two videos · walkthrough and how it works · narrated",
+    description:
+      "Our own voice assistant, music and movie apps on a mini PC: on-device wake word, speech recognition and voice ID, TV and speaker control, and a self-healing watchdog. No recordings leave the house.",
+    note: "A home lab, built with Claude Code. Family names are changed for privacy.",
+    skills: ["On-device speech AI", "IoT device control", "Self-hosted services", "Self-healing operations"],
+    icon: "House",
+    videos: [
+      { label: "Walkthrough", length: "2:36", id: "HZmO-rohSYs", poster: "demos/posters/chooka-home-walkthrough.jpg" },
+      { label: "How it works", length: "7:30", id: "o7oG2Em0Jng", poster: "demos/posters/chooka-home-how-it-works.jpg" },
+    ],
+  },
+];
+
+export const demoSkills = [
+  {
+    title: "Agentic AI in production",
+    detail: "Bedrock and Claude agents with tool use, fixed rules where results must be exact, and people approving anything that touches production.",
+    icon: "Bot",
+  },
+  {
+    title: "AI-assisted delivery",
+    detail: "Claude Code and GitHub Copilot used to build, test and document faster, with the same review and release standards as before.",
+    icon: "Sparkles",
+  },
+  {
+    title: "Edge and on-device AI",
+    detail: "Wake word, speech recognition and voice prints running on a small PC, so audio stays local and replies come back in about a second.",
+    icon: "Mic",
+  },
+  {
+    title: "Explaining complex systems",
+    detail: "Animated architecture walkthroughs and short films that let leaders and teams see how a system works, not just read about it.",
+    icon: "Presentation",
+  },
+  {
+    title: "Voice and audio pipelines",
+    detail: "Neural voice narration, caching and mixing, plus headless browser recording that turns an interactive demo into a video.",
+    icon: "AudioLines",
+  },
+  {
+    title: "Security and privacy by design",
+    detail: "PII redaction, no production credentials in tools, per-step audit trails, and a publishing gate that keeps client detail off public material.",
+    icon: "ShieldCheck",
+  },
+];

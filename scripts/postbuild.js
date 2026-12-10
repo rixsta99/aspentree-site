@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const ROUTES = ["panther"];
+const ROUTES = ["panther", "demos"];
 const build = path.resolve(__dirname, "..", "build");
 const index = path.join(build, "index.html");
 
