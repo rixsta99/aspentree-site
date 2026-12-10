@@ -362,3 +362,42 @@ textarea.at-input { resize: vertical; min-height: 110px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Demos and lab page */
+.at-demo-lead { max-width: 62ch; }
+.at-demo { display: flex; flex-direction: column; }
+.at-demo .at-card-head { justify-content: space-between; }
+.at-demo-format { display: block; font: 500 0.75rem var(--at-mono); color: var(--at-faint); margin-bottom: 10px; }
+.at-demo-skills { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.at-demo-skills li { padding: 3px 10px; border-radius: 99px; background: var(--at-accent-soft); color: var(--at-accent); font-size: 0.75rem; font-weight: 600; }
+.at-card p.at-demo-note { margin-top: 12px; font-size: 0.82rem; color: var(--at-faint); }
+.at-demo-open { margin-top: auto; align-self: flex-start; }
+.at-demo .at-demo-note { margin-bottom: 16px; }
+
+/* Demo videos: our own poster until play, then the YouTube (nocookie) player */
+.at-video { margin: 4px 0 16px; }
+.at-video-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.at-video-tabs button { font: 600 0.78rem var(--at-font); padding: 5px 11px; border-radius: 99px; border: 1px solid var(--at-line2); background: var(--at-bg); color: var(--at-muted); cursor: pointer; }
+.at-video-tabs button.is-on { background: var(--at-accent-soft); border-color: var(--at-accent); color: var(--at-accent); }
+.at-video-frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--at-line); border-radius: var(--at-radius); overflow: hidden; background: var(--at-surface-2); }
+.at-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.at-video-poster { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.at-video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.at-video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; background: var(--at-accent); color: var(--at-accent-fg); font: 700 0.9rem var(--at-font); box-shadow: 0 6px 18px rgba(16, 24, 40, 0.25); }
+.at-video-poster:hover .at-video-play, .at-video-poster:focus-visible .at-video-play { background: var(--at-accent-hover); }
+
+/* Demos: 2x2 grid, heading at the top of each card, details collapsed under the video */
+.at-demo-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .at-demo-grid { grid-template-columns: 1fr; } }
+.at-demo-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.at-demo-top > div { flex: 1; min-width: 0; }
+.at-demo-top h3 { margin: 0 0 2px; }
+.at-demo-top .at-demo-format { margin-bottom: 0; }
+.at-demo-top .at-badge { flex-shrink: 0; }
+.at-demo-more { margin-top: 14px; border-top: 1px solid var(--at-line); padding-top: 10px; }
+.at-demo-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 600 0.85rem var(--at-font); color: var(--at-accent); }
+.at-demo-more summary::-webkit-details-marker { display: none; }
+.at-demo-more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.at-demo-more[open] summary::before { transform: rotate(45deg); }
+.at-demo-more .at-demo-skills { margin-top: 12px; }
+.at-demo-more .at-demo-open { margin-top: 4px; }

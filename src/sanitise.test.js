@@ -35,7 +35,15 @@ const listFiles = (dir) =>
 const sourceFiles = () =>
   SCAN_DIRS.flatMap((d) => listFiles(path.join(ROOT, d)))
     .filter((f) => TEXT_EXT.test(f))
-    .map((f) => [path.relative(ROOT, f), fs.readFileSync(f, "utf8")]);
+    // Embedded binary (data: URLs for audio, images, fonts) is not text and would only give false matches,
+    // and the HTML entity for "&" is markup, not a name.
+    .map((f) => [
+      path.relative(ROOT, f),
+      fs
+        .readFileSync(f, "utf8")
+        .replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, "data:")
+        .replace(/&amp;/g, "&"),
+    ]);
 
 // Report which file and which pattern number matched, never the matched text itself.
 const findHits = (patterns, label, text) =>
@@ -70,4 +78,9 @@ test("diagrams are inline SVG, not raster images in public/", () => {
 test("public folder ships no diagram source files", () => {
   const sources = listFiles(path.join(ROOT, "public")).filter((f) => /\.(drawio|puml|plantuml|vsdx)$/i.test(f));
   expect(sources).toEqual([]);
+});
+
+test("public folder ships no video files (videos live on YouTube)", () => {
+  const videos = listFiles(path.join(ROOT, "public")).filter((f) => /\.(mp4|webm|mov|m4v|mkv|avi)$/i.test(f));
+  expect(videos).toEqual([]);
 });

@@ -149,6 +149,9 @@ const Home = ({ onContact, onOpenDiagram }) => (
         <Link className="at-btn at-btn-panther" to="/panther">
           Explore Panther API <ArrowRight size={16} />
         </Link>
+        <Link className="at-btn" to="/demos">
+          See the demos and films <ArrowRight size={16} />
+        </Link>
       </div>
     </Section>
     <Section id="incidents" labelledBy="incident-title" soft>
